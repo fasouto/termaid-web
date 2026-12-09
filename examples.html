@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>termaid | Diagram examples</title>
-    <meta name="description" content="Examples of all 18 Mermaid diagram types that termaid draws as Unicode text.">
+    <meta name="description" content="Examples of all 19 Mermaid diagram types that termaid draws as Unicode text.">
     <link rel="canonical" href="https://termaid.com/examples.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="termaid diagram examples">
-    <meta property="og:description" content="Examples of all 18 Mermaid diagram types that termaid draws as Unicode text.">
+    <meta property="og:description" content="Examples of all 19 Mermaid diagram types that termaid draws as Unicode text.">
     <meta property="og:url" content="https://termaid.com/examples.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -336,7 +336,7 @@
 
         <div class="layout">
 <!-- gallery:start -->
-<nav class="sidebar"><div class="sidebar-group"><div class="sidebar-group-title">Core</div><a href="#flowchart">Flowchart</a><a href="#sequence">Sequence</a><a href="#class">Class</a><a href="#er">ER Diagram</a><a href="#state">State Diagram</a></div><div class="sidebar-group"><div class="sidebar-group-title">Charts</div><a href="#gantt">Gantt</a><a href="#pie">Pie Chart</a><a href="#xychart">XY Chart</a><a href="#quadrant">Quadrant Chart</a></div><div class="sidebar-group"><div class="sidebar-group-title">Other</div><a href="#architecture">Architecture</a><a href="#block">Block</a><a href="#git">Git Graph</a><a href="#treemap">Treemap</a><a href="#mindmap">Mindmap</a><a href="#journey">User Journey</a><a href="#packet">Packet</a><a href="#timeline">Timeline</a><a href="#kanban">Kanban</a></div></nav>
+<nav class="sidebar"><div class="sidebar-group"><div class="sidebar-group-title">Core</div><a href="#flowchart">Flowchart</a><a href="#sequence">Sequence</a><a href="#class">Class</a><a href="#er">ER Diagram</a><a href="#state">State Diagram</a></div><div class="sidebar-group"><div class="sidebar-group-title">Charts</div><a href="#gantt">Gantt</a><a href="#pie">Pie Chart</a><a href="#xychart">XY Chart</a><a href="#quadrant">Quadrant Chart</a></div><div class="sidebar-group"><div class="sidebar-group-title">Other</div><a href="#architecture">Architecture</a><a href="#block">Block</a><a href="#git">Git Graph</a><a href="#treemap">Treemap</a><a href="#treeview">Tree View</a><a href="#mindmap">Mindmap</a><a href="#journey">User Journey</a><a href="#packet">Packet</a><a href="#timeline">Timeline</a><a href="#kanban">Kanban</a></div></nav>
 <div class="content">
 <section class="diagram-section" id="flowchart">
 <h2>Flowchart</h2>
@@ -364,14 +364,22 @@ graph TD
 └──────◇─────┘
        │
        │
-       ├─────────────────╮No
-    Yes│                 │
-       ▼                 ▼
-┌────────────┐    ┌────────────┐
-│            │    │            │
-│  Process   ├───►│    End     │
-│            │    │            │
-└────────────┘    └────────────┘</pre></div></div></div>
+       ├────────╮
+    Yes│        │
+       ▼        │
+┌────────────┐  │
+│            │  │
+│  Process   │  │
+│            │  │
+└─────┬──────┘  │
+      │         │
+      │ ╭───────╯
+      ▼ ▼No
+┌────────────┐
+│            │
+│    End     │
+│            │
+└────────────┘</pre></div></div></div>
 <h3 class="variation-label">Left to right</h3>
 <p class="variation-desc">Horizontal layout using LR direction</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=graph%20LR%0A%20%20%20%20A%5BStart%5D%20--%3E%20B%7BDecision%7D%0A%20%20%20%20B%20--%3E%7CYes%7C%20C%5BProcess%5D%0A%20%20%20%20B%20--%3E%7CNo%7C%20D%5BEnd%5D%0A%20%20%20%20C%20--%3E%20D">Try it &rarr;</a></div><pre>
@@ -380,19 +388,13 @@ graph LR
     B --&gt;|Yes| C[Process]
     B --&gt;|No| D[End]
     C --&gt; D</pre></div><div class="diagram-output"><pre>
-┌─────────┐    ┌──────◇─────┐    ┌───────────┐
-│         │    │            │Yes │           │
-│  Start  ├───►│  Decision  ├──┬►│  Process  │
-│         │    │            │  │ │           │
-└─────────┘    └──────◇─────┘  │ └─────┬─────┘
-                               │       │
-                               │No     │
-                               │       ▼
-                               │ ┌───────────┐
-                               │ │           │
-                               ╰►│    End    │
-                                 │           │
-                                 └───────────┘</pre></div></div></div>
+┌─────────┐    ┌──────◇─────┐    ┌───────────┐    ┌───────┐
+│         │    │            │Yes │           │    │       │
+│  Start  ├───►│  Decision  ├──┬►│  Process  ├──┬►│  End  │
+│         │    │            │  │ │           │  │ │       │
+└─────────┘    └──────◇─────┘  │ └───────────┘No│ └───────┘
+                               │                │
+                               ╰────────────────╯</pre></div></div></div>
 <h3 class="variation-label">Node shapes</h3>
 <p class="variation-desc">Rectangle, rounded, diamond, stadium, and circle shapes</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=graph%20LR%0A%20%20%20%20A%5BRectangle%5D%20--%3E%20B(Rounded)%0A%20%20%20%20B%20--%3E%20C%7BDiamond%7D%0A%20%20%20%20C%20--%3E%20D(%5BStadium%5D)%0A%20%20%20%20D%20--%3E%20E((Circle))">Try it &rarr;</a></div><pre>
@@ -414,22 +416,27 @@ graph TD
     A -.-&gt; C
     A ==&gt; D
     B --&gt;|label| C</pre></div><div class="diagram-output"><pre>
-             ┌─────┐
-             │     │
-             │  A  │
-             │     │
-             └──┬──┘
-                │
-                │
-                │
-                │
-   ╭────────────┴┬━━━━━━━━━╮
-   ▼             ▼         ▼
-┌─────┐      ┌─────┐    ┌─────┐
-│     │label │     │    │     │
-│  B  ├─────►│  C  │    │  D  │
-│     │      │     │    │     │
-└─────┘      └─────┘    └─────┘</pre></div></div></div>
+┌─────┐
+│     │
+│  A  │
+│     │
+└──┬──┘
+   │
+   ├──────┬━━━━━╮
+   ▼      ┆     ▼
+┌─────┐   ┆  ┌─────┐
+│     │   ┆  │     │
+│  B  │   ┆  │  D  │
+│     │   ┆  │     │
+└─┬───┘   ┆  └─────┘
+  │label  ┆
+  │ ╭┄┄┄┄┄╯
+  ▼ ▼
+┌─────┐
+│     │
+│  C  │
+│     │
+└─────┘</pre></div></div></div>
 <h3 class="variation-label">Inline edge labels</h3>
 <p class="variation-desc">Drawn with inline_edge_labels=True (--inline-edge-labels), which puts each label on its edge</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=graph%20LR%0A%20%20%20%20A%5BRequest%5D%20--%3E%7Cvalidate%7C%20B%7BValid%3F%7D%0A%20%20%20%20B%20--%3E%7Cyes%7C%20C%5BProcess%5D%0A%20%20%20%20B%20--%3E%7Cno%7C%20D%5BReject%5D%0A%20%20%20%20C%20--%3E%7Cpersist%7C%20E%5B(Store)%5D">Try it &rarr;</a></div><pre>
@@ -520,25 +527,30 @@ graph LR
     Frontend --&gt; Backend
     C --&gt; D</pre></div><div class="diagram-output"><pre>
 
- ┌──────────────────┐      ┌────────────────┐
- │ Frontend         │      │ Backend        │
- │                  │      │                │
- │                  │      │                │
- │ ┌──────────────┐ │      │ ┌────────────┐ │
- │ │              │ │      │ │            │ │
- │ │   Web App    │ ├─────►│ │    API     │ │
- │ │              │ │      │ │            │ │
- │ └──────────────┘ │      │ └──────┬─────┘ │
- │                  │      │        │       │
- │                  │      │        │       │
- │                  │      │        ▼       │
- │ ┌──────────────┐ │      │ ╭────────────╮ │
- │ │              │ │      │ │╰──────────╯│ │
- │ │  Mobile App  │ │      │ │  Database  │ │
- │ │              │ │      │ │            │ │
- │ └──────────────┘ │      │ ╰────────────╯ │
- │                  │      │                │
- └──────────────────┘      └────────────────┘</pre></div></div></div>
+ ┌──────────────────┐      ┌─────────────────────────────┐
+ │ Frontend         │      │ Backend                     │
+ │                  │      │                             │
+ │                  │      │                             │
+ │ ┌──────────────┐ │      │ ┌───────┐    ╭────────────╮ │
+ │ │              │ │      │ │       │    │╰──────────╯│ │
+ │ │   Web App    │ ├─────►│ │  API  ├───►│  Database  │ │
+ │ │              │ │      │ │       │    │            │ │
+ │ └──────────────┘ │      │ └───────┘    ╰────────────╯ │
+ │                  │      │                             │
+ │                  │      └─────────────────────────────┘
+ │                  │
+ │                  │
+ │                  │
+ │                  │
+ │                  │
+ │                  │
+ │ ┌──────────────┐ │
+ │ │              │ │
+ │ │  Mobile App  │ │
+ │ │              │ │
+ │ └──────────────┘ │
+ │                  │
+ └──────────────────┘</pre></div></div></div>
 <h3 class="variation-label">Subgraph pipeline</h3>
 <p class="variation-desc">Chained subgraph-to-subgraph edges keep stages stacked in order</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=graph%20TD%0A%20%20%20%20subgraph%20Ingest%0A%20%20%20%20%20%20%20%20A%5BCollector%5D%0A%20%20%20%20end%0A%20%20%20%20subgraph%20Process%0A%20%20%20%20%20%20%20%20B%5BParser%5D%20--%3E%20C%5BEnricher%5D%0A%20%20%20%20end%0A%20%20%20%20subgraph%20Store%0A%20%20%20%20%20%20%20%20D%5B(Warehouse)%5D%0A%20%20%20%20end%0A%20%20%20%20Ingest%20--%3E%20Process%0A%20%20%20%20Process%20--%3E%20Store">Try it &rarr;</a></div><pre>
@@ -570,17 +582,25 @@ graph TD
           │
           │
           ▼
- ┌────────────────────────────────────────┐
- │ Process                                │
- │                                        │
- │                                        │
- │ ┌─────────────┐        ┌─────────────┐ │
- │ │             │        │             │ │
- │ │   Parser    ├───────►│  Enricher   │ │
- │ │             │        │             │ │
- │ └─────────────┘        └─────────────┘ │
- │                                        │
- └────────┬───────────────────────────────┘
+ ┌─────────────────┐
+ │ Process         │
+ │                 │
+ │                 │
+ │ ┌─────────────┐ │
+ │ │             │ │
+ │ │   Parser    │ │
+ │ │             │ │
+ │ └──────┬──────┘ │
+ │        │        │
+ │        │        │
+ │        ▼        │
+ │ ┌─────────────┐ │
+ │ │             │ │
+ │ │  Enricher   │ │
+ │ │             │ │
+ │ └─────────────┘ │
+ │                 │
+ └────────┬────────┘
           │
           │
           │
@@ -608,19 +628,19 @@ graph LR
     E --&gt; G{Approve?}
     G --&gt;|Yes| H[Deploy Prod]
     G --&gt;|No| F</pre></div><div class="diagram-output"><pre>
-┌────────┐    ┌─────────┐    ┌────────┐    ┌────◇────┐    ┌──────────────────┐    ┌──────◇─────┐    ┌───────────────┐
-│        │    │         │    │        │    │         │Yes │                  │    │            │    │               │
-│  Push  ├───►│  Build  ├───►│  Test  ├───►│  Pass?  ├──┬►│  Deploy Staging  ├───►│  Approve?  ├───►│  Deploy Prod  │
-│        │    │         │    │        │    │         │  │ │                  │    │            │Yes │               │
-└────────┘    └─────────┘    └────────┘    └────◇────┘  │ └──────────────────┘    └──────◇─────┘    └───────────────┘
-                                                        │                                │
-                                                        │No         ╭────────────────────╯
-                                                        │         No▼
-                                                        │ ┌──────────────────┐
-                                                        │ │                  │
-                                                        ╰►│      Notify      │
-                                                          │                  │
-                                                          └──────────────────┘</pre></div></div></div>
+┌────────┐    ┌─────────┐    ┌────────┐    ┌────◇────┐    ┌──────────────────┐    ┌──────◇─────┐        ┌───────────────┐
+│        │    │         │    │        │    │         │Yes │                  │    │            │  No    │               │
+│  Push  ├───►│  Build  ├───►│  Test  ├───►│  Pass?  ├──┬►│  Deploy Staging  ├───►│  Approve?  ├──┬───┬►│    Notify     │
+│        │    │         │    │        │    │         │  │ │                  │    │            │  │   │ │               │
+└────────┘    └─────────┘    └────────┘    └────◇────┘  │ └──────────────────┘    └──────◇─────┘  │ No│ └───────────────┘
+                                                        │                                         │   │
+                                                        ╰─────────────────────────────────────────┼───╯
+                                                                                                  │
+                                                                                                  │     ┌───────────────┐
+                                                                                                  │ Yes │               │
+                                                                                                  ╰────►│  Deploy Prod  │
+                                                                                                        │               │
+                                                                                                        └───────────────┘</pre></div></div></div>
 <h3 class="variation-label">System architecture</h3>
 <p class="variation-desc">Multi-tier web application with subgraphs</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=graph%20TD%0A%20%20%20%20subgraph%20Client%0A%20%20%20%20%20%20%20%20A%5BBrowser%5D%0A%20%20%20%20end%0A%20%20%20%20subgraph%20Server%0A%20%20%20%20%20%20%20%20B%5BLoad%20Balancer%5D%0A%20%20%20%20%20%20%20%20C%5BApp%20Server%201%5D%0A%20%20%20%20%20%20%20%20D%5BApp%20Server%202%5D%0A%20%20%20%20end%0A%20%20%20%20subgraph%20Data%0A%20%20%20%20%20%20%20%20E%5B(PostgreSQL)%5D%0A%20%20%20%20%20%20%20%20F%5B(Redis)%5D%0A%20%20%20%20end%0A%20%20%20%20A%20--%3E%20B%0A%20%20%20%20B%20--%3E%20C%0A%20%20%20%20B%20--%3E%20D%0A%20%20%20%20C%20--%3E%20E%0A%20%20%20%20D%20--%3E%20E%0A%20%20%20%20C%20--%3E%20F%0A%20%20%20%20D%20--%3E%20F">Try it &rarr;</a></div><pre>
@@ -952,24 +972,34 @@ classDiagram
     View --&gt; Model</pre></div><div class="diagram-output"><pre>
 
 
-           ┌────────────────┐
-           │   Controller   │
-           ├────────────────┤
-           │ +handleInput() │
-           │ +validate()    │
-           └────────────────┘
-                  │   │
-          ┌───────┘   └───────┐
-          │                   │
-          ▼                   │
-  ┌──────────────┐            ▼
-  │    Model     │    ┌──────────────┐
-  ├──────────────┤    │     View     │
-  │ -data: Map   │    ├──────────────┤
-  ├──────────────┤◄───│ +render()    │
-  │ +getData()   │    │ +update()    │
-  │ +setData()   │    └──────────────┘
-  └──────────────┘</pre></div></div></div>
+  ┌────────────────┐
+  │   Controller   │
+  ├────────────────┤
+  │ +handleInput() │
+  │ +validate()    │
+  └────────────────┘
+         │   │
+  ┌──────┘   │
+  │          │
+  │          ▼
+  │  ┌──────────────┐
+  │  │     View     │
+  │  ├──────────────┤
+  │  │ +render()    │
+  │  │ +update()    │
+  │  └──────────────┘
+  │          │
+  └──────┐   │
+         │   │
+         ▼   ▼
+   ┌──────────────┐
+   │    Model     │
+   ├──────────────┤
+   │ -data: Map   │
+   ├──────────────┤
+   │ +getData()   │
+   │ +setData()   │
+   └──────────────┘</pre></div></div></div>
 </section>
 <section class="diagram-section" id="er">
 <h2>ER Diagram</h2>
@@ -983,16 +1013,23 @@ erDiagram
     PRODUCT ||--o{ LINE_ITEM : includes</pre></div><div class="diagram-output"><pre>
 
 
-      ┌──────────────┐    ┌──────────────┐
-      │   CUSTOMER   │    │   PRODUCT    │
-      └──────────────┘    └──────────────┘
-              │1                  │1
-          ┌───┘                   └───┐
-          │ places                    │ includes
-          │0..*                       │0..*
-  ┌──────────────┐ 1     1..* ┌──────────────┐
-  │    ORDER     │────────────│  LINE_ITEM   │
-  └──────────────┘ contains   └──────────────┘</pre></div></div></div>
+            ┌──────────────┐
+            │   CUSTOMER   │
+            └──────────────┘
+                    │1
+                    └─places──┐
+                              │
+                              │0..*
+  ┌──────────────┐    ┌──────────────┐
+  │   PRODUCT    │    │    ORDER     │
+  └──────────────┘    └──────────────┘
+          │1                  │1
+          └──────┐     ┌──────┘
+        includes │     │ contains
+                 │0..* │1..*
+            ┌──────────────┐
+            │  LINE_ITEM   │
+            └──────────────┘</pre></div></div></div>
 <h3 class="variation-label">All cardinality types</h3>
 <p class="variation-desc">Exactly one, zero or more, one or more, zero or one</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=erDiagram%0A%20%20%20%20A%20%7C%7C--%7C%7C%20B%20%3A%20%22one%20to%20one%22%0A%20%20%20%20C%20%7C%7C--o%7B%20D%20%3A%20%22one%20to%20many%22%0A%20%20%20%20E%20%7D%7C--%7C%7B%20F%20%3A%20%22many%20to%20many%22%0A%20%20%20%20G%20%7Co--o%7C%20H%20%3A%20%22zero-or-one%22">Try it &rarr;</a></div><pre>
@@ -1024,18 +1061,23 @@ erDiagram
     PRODUCT ||--o{ REVIEW : receives</pre></div><div class="diagram-output"><pre>
 
 
-            ┌──────────────┐    ┌──────────────┐
-            │     USER     │    │   PRODUCT    │
-            └──────────────┘    └──────────────┘
-                  │1  │1              │1  │1
-          ┌─places┘   └────┐          └─includes──┐
-          │                │ writes       │       │
-          │                │     ┌────────┘       │
-          │                │     │ receives       │
-          │0..*            │0..* │0..*            │0..*
-  ┌──────────────┐ 1  ┌──────────────┐..* ┌──────────────┐
-  │    ORDER     │────┼────REVIEW────┼────│  ORDER_ITEM  │
-  └──────────────┘    └──────────────┘    └──────────────┘</pre></div></div></div>
+   ┌──────────────┐    ┌──────────────┐
+   │     USER     │    │   PRODUCT    │
+   └──────────────┘    └──────────────┘
+  places │1  │1     receives │1  │1
+         └┐  └─writes──────┐ │   └──────┐
+          │                │ └───┐      │
+          │0..*            │0..* │0..*  │
+  ┌──────────────┐    ┌──────────────┐  │
+  │    ORDER     │    │    REVIEW    │  │
+  └──────────────┘    └──────────────┘  │
+          │1                            │
+          └───────┐     ┌─includes──────┘
+         contains │     │
+                  │1..* │0..*
+             ┌──────────────┐
+             │  ORDER_ITEM  │
+             └──────────────┘</pre></div></div></div>
 </section>
 <section class="diagram-section" id="state">
 <h2>State Diagram</h2>
@@ -1168,21 +1210,45 @@ stateDiagram-v2
          ▼
    ╭───────────╮
    │           │
-   │    Off    │◄─╮
-   │           │  │
-   ╰─────┬─────╯  │power
-    power▼        │
- ┌────────────────┴────────────────────────────────────────────────────┐
- │ On                                                                  │
- │                                                                     │
- │                                                                     │
- │ ╭─────◯─────╮    ╭───────────╮     ╭───────────╮      ╭───────────╮ │
- │ │           │    │           │play │           │play  │           │ │
- │ │     ●     ├───►│   Idle    ├────►│  Playing  ├◄────►┤  Paused   │ │
- │ │           │    │           │     │           │pause │           │ │
- │ ╰─────◯─────╯    ╰───────────╯     ╰───────────╯      ╰───────────╯ │
- │                                                                     │
- └─────────────────────────────────────────────────────────────────────┘</pre></div></div></div>
+   │    Off    │◄──╮
+   │           │   │
+   ╰─────┬─────╯   │power
+    power▼         │
+ ┌─────────────────┴─┐
+ │ On                │
+ │                   │
+ │                   │
+ │ ╭─────◯─────╮     │
+ │ │           │     │
+ │ │     ●     │     │
+ │ │           │     │
+ │ ╰─────◯─────╯     │
+ │       │           │
+ │       │           │
+ │       ▼           │
+ │ ╭───────────╮     │
+ │ │           │     │
+ │ │   Idle    │     │
+ │ │           │     │
+ │ ╰─────┬─────╯     │
+ │       │           │
+ │   play│           │
+ │       ▼           │
+ │ ╭───────────╮     │
+ │ │           │     │
+ │ │  Playing  │◄──╮ │
+ │ │           │   │ │
+ │ ╰─────┬─────╯   │ │
+ │       │     play│ │
+ │  pause│         │ │
+ │       ▼         │ │
+ │ ╭───────────╮   │ │
+ │ │           │   │ │
+ │ │  Paused   ├───╯ │
+ │ │           │     │
+ │ ╰───────────╯     │
+ │                   │
+ └───────────────────┘</pre></div></div></div>
 <h3 class="variation-label">Choice, fork and join</h3>
 <p class="variation-desc">Pseudo-states for branching and parallel paths</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=stateDiagram-v2%0A%20%20%20%20state%20check%20%3C%3Cchoice%3E%3E%0A%20%20%20%20state%20fork_state%20%3C%3Cfork%3E%3E%0A%20%20%20%20state%20join_state%20%3C%3Cjoin%3E%3E%0A%20%20%20%20%5B*%5D%20--%3E%20Validate%0A%20%20%20%20Validate%20--%3E%20check%0A%20%20%20%20check%20--%3E%20Rejected%20%3A%20invalid%0A%20%20%20%20check%20--%3E%20fork_state%20%3A%20valid%0A%20%20%20%20fork_state%20--%3E%20Index%0A%20%20%20%20fork_state%20--%3E%20Notify%0A%20%20%20%20Index%20--%3E%20join_state%0A%20%20%20%20Notify%20--%3E%20join_state%0A%20%20%20%20join_state%20--%3E%20%5B*%5D%0A%20%20%20%20Rejected%20--%3E%20%5B*%5D">Try it &rarr;</a></div><pre>
@@ -1241,10 +1307,10 @@ stateDiagram-v2
 │              │      │              │        │              │
 │    Index     │      │    Notify    │        │      ◉       │
 │              │      │              │        │              │
-╰──────┬───────╯      ╰───────┬──────╯        ╰───────◯──────╯
-       │                      │
-       │ ╭────────────────────╯
-       ▼ ▼
+╰───────┬──────╯      ╰───────┬──────╯        ╰───────◯──────╯
+        │                     │
+        ├─────────────────────╯
+        ▼
 ━━━━━━━━━━━━━━━━
 ━━━━━━━━━━━━━━━━
 ━━━━━━━━━━━━━━━━
@@ -1277,13 +1343,13 @@ gantt
                                             Sprint 1
 
  Backend          │
-   API design     │████████████████████
-   Implementation │                    ████████████████████████████████████████
+   API design     │███████████████████
+   Implementation │                   ████████████████████████████████████████
  Frontend         │
    Mockups        │██████████████
    Build UI       │              ████████████████████████████
-                  └┬────────┬─────────┬─────────┬─────────┬─────────┬─────────┬
-                Jan 01   Jan 04    Jan 08    Jan 11    Jan 15    Jan 18    Jan 22</pre></div></div></div>
+                  └┬────────┬─────────┬─────────┬────────┬─────────┬─────────┬
+                Jan 01   Jan 04    Jan 08    Jan 11   Jan 15    Jan 18    Jan 22</pre></div></div></div>
 <h3 class="variation-label">Task status tags</h3>
 <p class="variation-desc">Tasks marked as done, active, or critical using tag keywords</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=gantt%0A%20%20%20%20title%20Release%20Plan%0A%20%20%20%20dateFormat%20YYYY-MM-DD%0A%20%20%20%20section%20Design%0A%20%20%20%20%20%20%20%20Wireframes%20%20%20%20%20%3Adone%2C%20des1%2C%202024-01-01%2C%202024-01-14%0A%20%20%20%20%20%20%20%20Prototypes%20%20%20%20%20%3Aactive%2C%20des2%2C%202024-01-08%2C%202024-01-21%0A%20%20%20%20section%20Development%0A%20%20%20%20%20%20%20%20Frontend%20%20%20%20%20%20%20%3Adev1%2C%20after%20des2%2C%2030d%0A%20%20%20%20%20%20%20%20Backend%20%20%20%20%20%20%20%20%3Acrit%2C%20dev2%2C%202024-01-15%2C%202024-03-01%0A%20%20%20%20section%20Testing%0A%20%20%20%20%20%20%20%20QA%20%20%20%20%20%20%20%20%20%20%20%20%20%3Atest1%2C%20after%20dev1%2C%2014d">Try it &rarr;</a></div><pre>
@@ -1298,18 +1364,18 @@ gantt
         Backend        :crit, dev2, 2024-01-15, 2024-03-01
     section Testing
         QA             :test1, after dev1, 14d</pre></div><div class="diagram-output"><pre>
-                                          Release Plan
+                                         Release Plan
 
  Design          │
    Wireframes    │░░░░░░░░░░░░
-   Prototypes    │      ▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Prototypes    │      ▓▓▓▓▓▓▓▓▓▓▓▓
  Development     │
-   Frontend      │                   ████████████████████████████
-   Backend       │             ████████████████████████████████████████████
+   Frontend      │                  ████████████████████████████
+   Backend       │             ███████████████████████████████████████████
  Testing         │
-   QA            │                                               ██████████████
-                 └┬─────────┬─────────┬─────────┬─────────┬─────────┬─────────┬
-               Jan 01    Jan 11    Jan 22    Feb 02    Feb 12    Feb 23    Mar 05</pre></div></div></div>
+   QA            │                                              ██████████████
+                 └┬────────┬─────────┬─────────┬─────────┬─────────┬─────────┬
+               Jan 01   Jan 11    Jan 22    Feb 02    Feb 12    Feb 23    Mar 05</pre></div></div></div>
 <h3 class="variation-label">Milestones</h3>
 <p class="variation-desc">Diamond markers for key dates using the milestone keyword</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=gantt%0A%20%20%20%20title%20Launch%20Timeline%0A%20%20%20%20dateFormat%20YYYY-MM-DD%0A%20%20%20%20section%20Planning%0A%20%20%20%20%20%20%20%20Requirements%20%20%20%3Aa1%2C%202024-01-01%2C%2010d%0A%20%20%20%20%20%20%20%20Kickoff%20%20%20%20%20%20%20%20%3Amilestone%2C%20m1%2C%202024-01-11%2C%200d%0A%20%20%20%20section%20Build%0A%20%20%20%20%20%20%20%20Development%20%20%20%20%3Aa2%2C%20after%20m1%2C%2030d%0A%20%20%20%20%20%20%20%20Code%20freeze%20%20%20%20%3Amilestone%2C%20m2%2C%20after%20a2%2C%200d%0A%20%20%20%20section%20Release%0A%20%20%20%20%20%20%20%20QA%20%20%20%20%20%20%20%20%20%20%20%20%20%3Aa3%2C%20after%20m2%2C%2014d%0A%20%20%20%20%20%20%20%20Launch%20%20%20%20%20%20%20%20%20%3Amilestone%2C%20m3%2C%20after%20a3%2C%200d">Try it &rarr;</a></div><pre>
@@ -1325,7 +1391,7 @@ gantt
     section Release
         QA             :a3, after m2, 14d
         Launch         :milestone, m3, after a3, 0d</pre></div><div class="diagram-output"><pre>
-                                        Launch Timeline
+                                       Launch Timeline
 
  Planning       │
    Requirements │███████████
@@ -1334,10 +1400,10 @@ gantt
    Development  │           ██████████████████████████████████
    Code freeze  │                                             ◆
  Release        │
-   QA           │                                             █████████████████
-   Launch       │                                                              ◆
-                └┬─────────┬─────────┬─────────┬─────────┬─────────┬──────────┬
-              Jan 01    Jan 10    Jan 19    Jan 28    Feb 06    Feb 15     Feb 24</pre></div></div></div>
+   QA           │                                             ████████████████
+   Launch       │                                                             ◆
+                └┬─────────┬─────────┬─────────┬─────────┬─────────┬─────────┬
+              Jan 01    Jan 10    Jan 19    Jan 28    Feb 06    Feb 15    Feb 24</pre></div></div></div>
 <h3 class="variation-label">Custom date format</h3>
 <p class="variation-desc">The dateFormat directive reads dates that are not in ISO format</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=gantt%0A%20%20%20%20title%20Sprint%2042%0A%20%20%20%20dateFormat%20DD-MM-YYYY%0A%20%20%20%20section%20Backend%0A%20%20%20%20%20%20%20%20Schema%20%20%20%20%20%20%20%20%3Adone%2C%20s1%2C%2001-09-2026%2C%203d%0A%20%20%20%20%20%20%20%20Endpoints%20%20%20%20%20%3Aactive%2C%20s2%2C%20after%20s1%2C%205d%0A%20%20%20%20section%20Frontend%0A%20%20%20%20%20%20%20%20Components%20%20%20%20%3As3%2C%2003-09-2026%2C%204d%0A%20%20%20%20%20%20%20%20Integration%20%20%20%3Acrit%2C%20s4%2C%20after%20s2%2C%203d%0A%20%20%20%20section%20Release%0A%20%20%20%20%20%20%20%20Ship%20%20%20%20%20%20%20%20%20%20%3Amilestone%2C%20m1%2C%20after%20s4%2C%200d">Try it &rarr;</a></div><pre>
@@ -1355,15 +1421,15 @@ gantt
                                           Sprint 42
 
  Backend       │
-   Schema      │░░░░░░░░░░░░░░░░░
-   Endpoints   │                 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Schema      │░░░░░░░░░░░░░░░░
+   Endpoints   │                ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
  Frontend      │
-   Components  │           ███████████████████████
-   Integration │                                             ██████████████████
+   Components  │           ██████████████████████
+   Integration │                                             █████████████████
  Release       │
-   Ship        │                                                               ◆
-               └┬─────────┬─────────┬──────────┬─────────┬─────────┬──────────┬
-             Sep 01    Sep 02    Sep 04     Sep 06    Sep 08    Sep 10     Sep 12</pre></div></div></div>
+   Ship        │                                                              ◆
+               └┬─────────┬─────────┬─────────┬─────────┬─────────┬──────────┬
+             Sep 01    Sep 02    Sep 04    Sep 06    Sep 08    Sep 10     Sep 12</pre></div></div></div>
 </section>
 <section class="diagram-section" id="pie">
 <h2>Pie Chart</h2>
@@ -1536,6 +1602,7 @@ quadrantChart
     Migrate DB: [0.75, 0.25]</pre></div><div class="diagram-output"><pre>
                        Tech Evaluation
 
+  ↑ Low Impact -&gt; High Impact
                                 │
                                 │
                    ● Cache      │
@@ -1576,6 +1643,7 @@ quadrantChart
     Chat: [0.5, 0.6]</pre></div><div class="diagram-output"><pre>
                       Product Portfolio
 
+  ↑ Low Growth -&gt; High Growth
                                 │
                       ● Mobile App
                                 │
@@ -1613,17 +1681,17 @@ architecture-beta
     web:R --&gt; L:api
     api:R --&gt; L:db</pre></div><div class="diagram-output"><pre>
 
- ┌─────────────────────────────────────────────────────────────────┐
- │ Cloud                                                           │
- │                                                                 │
- │                                                                 │
- │ ┌─────────────────┐    ┌─────────────────┐    ┌───────────────┐ │
- │ │                 │    │                 │    │               │ │
- │ │  🖥 Web Server   ├───►│  🖥 API Server   ├───►│  🗄 Database   │ │
- │ │                 │    │                 │    │               │ │
- │ └─────────────────┘    └─────────────────┘    └───────────────┘ │
- │                                                                 │
- └─────────────────────────────────────────────────────────────────┘</pre></div></div></div>
+ ┌──────────────────────────────────────────────────────────────┐
+ │ Cloud                                                        │
+ │                                                              │
+ │                                                              │
+ │ ┌────────────────┐    ┌────────────────┐    ┌──────────────┐ │
+ │ │                │    │                │    │              │ │
+ │ │  🖥 Web Server  ├───►│  🖥 API Server  ├───►│  🗄 Database  │ │
+ │ │                │    │                │    │              │ │
+ │ └────────────────┘    └────────────────┘    └──────────────┘ │
+ │                                                              │
+ └──────────────────────────────────────────────────────────────┘</pre></div></div></div>
 <h3 class="variation-label">Nested groups</h3>
 <p class="variation-desc">Groups inside groups with external services connecting in</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=architecture-beta%0A%20%20%20%20group%20infra(cloud)%5BInfrastructure%5D%0A%20%20%20%20group%20backend(server)%5BBackend%5D%20in%20infra%0A%20%20%20%20service%20api(server)%5BAPI%5D%20in%20backend%0A%20%20%20%20service%20db(database)%5BDatabase%5D%20in%20backend%0A%20%20%20%20service%20cdn(internet)%5BCDN%5D%0A%20%20%20%20service%20client(internet)%5BClient%5D%0A%20%20%20%20client%3AR%20--%3E%20L%3Acdn%0A%20%20%20%20cdn%3AR%20--%3E%20L%3Aapi%0A%20%20%20%20api%3AB%20--%3E%20T%3Adb">Try it &rarr;</a></div><pre>
@@ -1638,31 +1706,31 @@ architecture-beta
     cdn:R --&gt; L:api
     api:B --&gt; T:db</pre></div><div class="diagram-output"><pre>
 
-                                     ┌───────────────────────┐
-                                     │ Infrastructure        │
-                                     │                       │
-                                     │                       │
-                                     │ ┌───────────────────┐ │
-                                     │ │ Backend           │ │
-                                     │ │                   │ │
-                                     │ │                   │ │
-┌─────────────┐    ┌──────────┐      │ │ ┌───────────────┐ │ │
-│             │    │          │      │ │ │               │ │ │
-│  🌐 Client  ├───►│  🌐 CDN  ├──────┼─┼►│    🖥 API      │ │ │
-│             │    │          │      │ │ │               │ │ │
-└─────────────┘    └──────────┘      │ │ └───────┬───────┘ │ │
-                                     │ │         │         │ │
-                                     │ │         │         │ │
-                                     │ │         ▼         │ │
-                                     │ │ ┌───────────────┐ │ │
-                                     │ │ │               │ │ │
-                                     │ │ │  🗄 Database   │ │ │
-                                     │ │ │               │ │ │
-                                     │ │ └───────────────┘ │ │
-                                     │ │                   │ │
-                                     │ └───────────────────┘ │
-                                     │                       │
-                                     └───────────────────────┘</pre></div></div></div>
+                                     ┌──────────────────────┐
+                                     │ Infrastructure       │
+                                     │                      │
+                                     │                      │
+                                     │ ┌──────────────────┐ │
+                                     │ │ Backend          │ │
+                                     │ │                  │ │
+                                     │ │                  │ │
+┌─────────────┐    ┌──────────┐      │ │ ┌──────────────┐ │ │
+│             │    │          │      │ │ │              │ │ │
+│  🌐 Client  ├───►│  🌐 CDN  ├──────┼─┼►│    🖥 API     │ │ │
+│             │    │          │      │ │ │              │ │ │
+└─────────────┘    └──────────┘      │ │ └───────┬──────┘ │ │
+                                     │ │         │        │ │
+                                     │ │         │        │ │
+                                     │ │         ▼        │ │
+                                     │ │ ┌──────────────┐ │ │
+                                     │ │ │              │ │ │
+                                     │ │ │  🗄 Database  │ │ │
+                                     │ │ │              │ │ │
+                                     │ │ └──────────────┘ │ │
+                                     │ │                  │ │
+                                     │ └──────────────────┘ │
+                                     │                      │
+                                     └──────────────────────┘</pre></div></div></div>
 </section>
 <section class="diagram-section" id="block">
 <h2>Block</h2>
@@ -1744,10 +1812,10 @@ gitGraph
     commit</pre></div><div class="diagram-output"><pre>
 
 
-  main    ──●─────┼───────────●─────●─
+  main    ──●─────┬───────────●─────●─
             0     │           │     4
                   │           │
-  develop         ●─────●─────┼
+  develop         ●─────●─────┘
                   1     2</pre></div></div></div>
 <h3 class="variation-label">Feature branches</h3>
 <p class="variation-desc">Multiple branches with parallel work and merges</p>
@@ -1766,13 +1834,13 @@ gitGraph
     commit</pre></div><div class="diagram-output"><pre>
 
 
-  main      ──●─────┼───────────┼─────●─────●─────●─
+  main      ──●─────┬───────────┬─────●─────●─────●─
               0     │           │     │     │     6
                     │           │     │     │
-  feature-a         ●─────●─────┼─────┼     │
+  feature-a         ●─────●─────┼─────┘     │
                     1     2     │           │
                                 │           │
-  feature-b                     ●───────────┼
+  feature-b                     ●───────────┘
                                 3</pre></div></div></div>
 </section>
 <section class="diagram-section" id="treemap">
@@ -1826,6 +1894,60 @@ treemap-beta
 ┆└┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┘ └┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┘ └────┘┆
 └┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┘</pre></div></div></div>
 </section>
+<section class="diagram-section" id="treeview">
+<h2>Tree View</h2>
+<p class="desc">File and folder trees, drawn the way tree prints them</p>
+<h3 class="variation-label">Basic</h3>
+<p class="variation-desc">Folders and files by indentation, with descriptions and a highlighted row</p>
+<div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=treeView-beta%0A%20%20my-app%2F%0A%20%20%20%20src%2F%0A%20%20%20%20%20%20index.ts%20%23%23%20entry%20point%0A%20%20%20%20%20%20routes%2F%0A%20%20%20%20%20%20%20%20users.ts%0A%20%20%20%20%20%20%20%20orders.ts%20%3A%3A%3Ahighlight%0A%20%20%20%20%20%20db%2F%0A%20%20%20%20%20%20%20%20schema.sql%20%23%23%20tables%20and%20indexes%0A%20%20%20%20tests%2F%0A%20%20%20%20%20%20users.test.ts%0A%20%20%20%20package.json%0A%20%20%20%20README.md">Try it &rarr;</a></div><pre>
+treeView-beta
+  my-app/
+    src/
+      index.ts ## entry point
+      routes/
+        users.ts
+        orders.ts :::highlight
+      db/
+        schema.sql ## tables and indexes
+    tests/
+      users.test.ts
+    package.json
+    README.md</pre></div><div class="diagram-output"><pre>
+ my-app/
+ ├── src/
+ │   ├── index.ts        entry point
+ │   ├── routes/
+ │   │   ├── users.ts
+▶│   │   └── orders.ts
+ │   └── db/
+ │       └── schema.sql  tables and indexes
+ ├── tests/
+ │   └── users.test.ts
+ ├── package.json
+ └── README.md</pre></div></div></div>
+<h3 class="variation-label">Pasted from tree</h3>
+<p class="variation-desc">Output of the tree command, read as it is</p>
+<div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=treeView-beta%0A.%0A%E2%94%9C%E2%94%80%E2%94%80%20src%0A%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20cli.py%0A%E2%94%82%20%20%20%E2%94%94%E2%94%80%E2%94%80%20parser%0A%E2%94%82%20%20%20%20%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20flowchart.py%0A%E2%94%82%20%20%20%20%20%20%20%E2%94%94%E2%94%80%E2%94%80%20sequence.py%0A%E2%94%9C%E2%94%80%E2%94%80%20tests%0A%E2%94%82%20%20%20%E2%94%94%E2%94%80%E2%94%80%20test_cli.py%0A%E2%94%94%E2%94%80%E2%94%80%20README.md">Try it &rarr;</a></div><pre>
+treeView-beta
+.
+├── src
+│   ├── cli.py
+│   └── parser
+│       ├── flowchart.py
+│       └── sequence.py
+├── tests
+│   └── test_cli.py
+└── README.md</pre></div><div class="diagram-output"><pre>
+.
+├── src
+│   ├── cli.py
+│   └── parser
+│       ├── flowchart.py
+│       └── sequence.py
+├── tests
+│   └── test_cli.py
+└── README.md</pre></div></div></div>
+</section>
 <section class="diagram-section" id="mindmap">
 <h2>Mindmap</h2>
 <p class="desc">Radial idea maps branching from a root</p>
@@ -1843,14 +1965,14 @@ mindmap
         Launch
             Marketing
             Support</pre></div><div class="diagram-output"><pre>
-                                ╭─ Requirements
-                  ╭─ Planning ──├─ Timeline
-                  │             ╰─ Budget
-root((Project)) ──┤                ╭─ Frontend
-                  ├─ Development ──├─ Backend
-                  │                ╰─ Testing
-                  ╰─ Launch ──╭─ Marketing
-                              ╰─ Support</pre></div></div></div>
+                        ╭─ Requirements
+          ╭─ Planning ──├─ Timeline
+          │             ╰─ Budget
+Project ──┤                ╭─ Frontend
+          ├─ Development ──├─ Backend
+          │                ╰─ Testing
+          ╰─ Launch ──╭─ Marketing
+                      ╰─ Support</pre></div></div></div>
 </section>
 <section class="diagram-section" id="journey">
 <h2>User Journey</h2>
@@ -1999,8 +2121,7 @@ Web Platform Releases
  ══ 2025 ══
  │
  ●── Q1
- │   v1.0 public launch
- │   Docs site
+ │   v1.0 public launch, Docs site
  │
  ●── Q3
  │   v1.5 plugin API
@@ -2008,9 +2129,7 @@ Web Platform Releases
  ══ 2026 ══
  │
  ●── Q1
- │   v2.0 rewrite
- │   Dark mode
- │   CLI
+ │   v2.0 rewrite, Dark mode, CLI
  │
  ●── Q3
  │   v2.2 offline support</pre></div></div></div>

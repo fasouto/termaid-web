@@ -35,6 +35,7 @@ SECTIONS = [
         ("block", "Block", "Grid-based block layouts"),
         ("git", "Git Graph", "Branch and merge histories"),
         ("treemap", "Treemap", "Hierarchical data as nested rectangles"),
+        ("treeview", "Tree View", "File and folder trees, drawn the way tree prints them"),
         ("mindmap", "Mindmap", "Radial idea maps branching from a root"),
         ("journey", "User Journey", "Task timelines with satisfaction scores"),
         ("packet", "Packet", "Bit-aligned network protocol layouts"),
