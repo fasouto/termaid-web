@@ -349,37 +349,29 @@ graph TD
     B --&gt;|Yes| C[Process]
     B --&gt;|No| D[End]
     C --&gt; D</pre></div><div class="diagram-output"><pre>
-┌────────────┐
-│            │
-│   Start    │
-│            │
-└──────┬─────┘
+  ┌─────────┐
+  │  Start  │
+  └────┬────┘
        │
        │
        ▼
 ┌──────◇─────┐
-│            │
 │  Decision  │
-│            │
 └──────◇─────┘
        │
        │
        ├────────╮
-    Yes│        │
+      Yes       │
        ▼        │
-┌────────────┐  │
-│            │  │
-│  Process   │  │
-│            │  │
-└─────┬──────┘  │
+ ┌───────────┐  │
+ │  Process  │  │
+ └────┬──────┘  │
       │         │
-      │ ╭───────╯
-      ▼ ▼No
-┌────────────┐
-│            │
-│    End     │
-│            │
-└────────────┘</pre></div></div></div>
+      │ ╭──No───╯
+      ▼ ▼
+   ┌───────┐
+   │  End  │
+   └───────┘</pre></div></div></div>
 <h3 class="variation-label">Left to right</h3>
 <p class="variation-desc">Horizontal layout using LR direction</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=graph%20LR%0A%20%20%20%20A%5BStart%5D%20--%3E%20B%7BDecision%7D%0A%20%20%20%20B%20--%3E%7CYes%7C%20C%5BProcess%5D%0A%20%20%20%20B%20--%3E%7CNo%7C%20D%5BEnd%5D%0A%20%20%20%20C%20--%3E%20D">Try it &rarr;</a></div><pre>
@@ -388,13 +380,12 @@ graph LR
     B --&gt;|Yes| C[Process]
     B --&gt;|No| D[End]
     C --&gt; D</pre></div><div class="diagram-output"><pre>
-┌─────────┐    ┌──────◇─────┐    ┌───────────┐    ┌───────┐
-│         │    │            │Yes │           │    │       │
-│  Start  ├───►│  Decision  ├──┬►│  Process  ├──┬►│  End  │
-│         │    │            │  │ │           │  │ │       │
-└─────────┘    └──────◇─────┘  │ └───────────┘No│ └───────┘
-                               │                │
-                               ╰────────────────╯</pre></div></div></div>
+                                                   ┌───────┐
+┌─────────┐    ┌──────◇─────┐ Yes ┌───────────┐ ╭─►│  End  │
+│  Start  ├───►│  Decision  ├──┬─►│  Process  ├─╯╭►│       │
+└─────────┘    └──────◇─────┘  │  └───────────┘  │ └───────┘
+                               │                 │
+                               ╰───────No────────╯</pre></div></div></div>
 <h3 class="variation-label">Node shapes</h3>
 <p class="variation-desc">Rectangle, rounded, diamond, stadium, and circle shapes</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=graph%20LR%0A%20%20%20%20A%5BRectangle%5D%20--%3E%20B(Rounded)%0A%20%20%20%20B%20--%3E%20C%7BDiamond%7D%0A%20%20%20%20C%20--%3E%20D(%5BStadium%5D)%0A%20%20%20%20D%20--%3E%20E((Circle))">Try it &rarr;</a></div><pre>
@@ -404,9 +395,7 @@ graph LR
     C --&gt; D([Stadium])
     D --&gt; E((Circle))</pre></div><div class="diagram-output"><pre>
 ┌─────────────┐    ╭───────────╮    ┌─────◇─────┐    ╭───────────╮    ╭─────◯────╮
-│             │    │           │    │           │    (           )    │          │
 │  Rectangle  ├───►│  Rounded  ├───►│  Diamond  ├───►(  Stadium  )───►│  Circle  │
-│             │    │           │    │           │    (           )    │          │
 └─────────────┘    ╰───────────╯    └─────◇─────┘    ╰───────────╯    ╰─────◯────╯</pre></div></div></div>
 <h3 class="variation-label">Edge styles</h3>
 <p class="variation-desc">Solid, dotted, and thick edges with labels</p>
@@ -417,25 +406,19 @@ graph TD
     A ==&gt; D
     B --&gt;|label| C</pre></div><div class="diagram-output"><pre>
 ┌─────┐
-│     │
 │  A  │
-│     │
 └──┬──┘
    │
-   ├──────┬━━━━━╮
-   ▼      ┆     ▼
-┌─────┐   ┆  ┌─────┐
-│     │   ┆  │     │
-│  B  │   ┆  │  D  │
-│     │   ┆  │     │
-└─┬───┘   ┆  └─────┘
-  │label  ┆
-  │ ╭┄┄┄┄┄╯
+   ├─────┬━━━━╮
+   ▼     ┆    ▼
+┌─────┐  ┆ ┌─────┐
+│  B  │  ┆ │  D  │
+└─┬───┘  ┆ └─────┘
+  │label ┆
+  │ ╭┄┄┄┄╯
   ▼ ▼
 ┌─────┐
-│     │
 │  C  │
-│     │
 └─────┘</pre></div></div></div>
 <h3 class="variation-label">Inline edge labels</h3>
 <p class="variation-desc">Drawn with inline_edge_labels=True (--inline-edge-labels), which puts each label on its edge</p>
@@ -445,19 +428,16 @@ graph LR
     B --&gt;|yes| C[Process]
     B --&gt;|no| D[Reject]
     C --&gt;|persist| E[(Store)]</pre></div><div class="diagram-output"><pre>
-┌───────────┐         ┌─────◇────┐    ┌───────────┐        ╭─────────╮
-│           │         │          │    │           │        │╰───────╯│
-│  Request  ├validate►│  Valid?  ├yes►│  Process  ├persist►│  Store  │
-│           │         │          │  │ │           │        │         │
-└───────────┘         └─────◇────┘  │ └───────────┘        ╰─────────╯
-                                    │
-                                    ├─no
-                                    │
-                                    │ ┌───────────┐
-                                    │ │           │
-                                    ╰►│  Reject   │
-                                      │           │
-                                      └───────────┘</pre></div></div></div>
+                                                              ╭─────────╮
+┌───────────┐          ┌─────◇────┐ yes ┌───────────┐         │╰───────╯│
+│  Request  ├─validate►│  Valid?  ├──┬─►│  Process  ├─persist►│  Store  │
+└───────────┘          └─────◇────┘  │  └───────────┘         ╰─────────╯
+                                     │
+                                    no
+                                     │
+                                     │  ┌──────────┐
+                                     ╰─►│  Reject  │
+                                        └──────────┘</pre></div></div></div>
 <h3 class="variation-label">Subgraphs</h3>
 <p class="variation-desc">Nodes grouped into named subgraphs</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=graph%20TD%0A%20%20%20%20subgraph%20Frontend%0A%20%20%20%20%20%20%20%20A%5BReact%20App%5D%20--%3E%20B%5BRouter%5D%0A%20%20%20%20end%0A%20%20%20%20subgraph%20Backend%0A%20%20%20%20%20%20%20%20C%5BAPI%5D%20--%3E%20D%5BDatabase%5D%0A%20%20%20%20end%0A%20%20%20%20B%20--%3E%20C">Try it &rarr;</a></div><pre>
@@ -475,18 +455,14 @@ graph TD
  │                 │
  │                 │
  │ ┌─────────────┐ │
- │ │             │ │
  │ │  React App  │ │
- │ │             │ │
  │ └──────┬──────┘ │
  │        │        │
  │        │        │
  │        ▼        │
- │ ┌─────────────┐ │
- │ │             │ │
- │ │   Router    │ │
- │ │             │ │
- │ └──────┬──────┘ │
+ │  ┌──────────┐   │
+ │  │  Router  │   │
+ │  └─────┬────┘   │
  │        │        │
  └────────┼────────┘
           │
@@ -497,19 +473,15 @@ graph TD
  │ Backend│        │
  │        │        │
  │        ▼        │
- │ ┌─────────────┐ │
- │ │             │ │
- │ │     API     │ │
- │ │             │ │
- │ └──────┬──────┘ │
+ │    ┌───────┐    │
+ │    │  API  │    │
+ │    └───┬───┘    │
  │        │        │
  │        │        │
  │        ▼        │
- │ ┌─────────────┐ │
- │ │             │ │
- │ │  Database   │ │
- │ │             │ │
- │ └─────────────┘ │
+ │ ┌────────────┐  │
+ │ │  Database  │  │
+ │ └────────────┘  │
  │                 │
  └─────────────────┘</pre></div></div></div>
 <h3 class="variation-label">Subgraph links</h3>
@@ -531,23 +503,16 @@ graph LR
  │ Frontend         │      │ Backend                     │
  │                  │      │                             │
  │                  │      │                             │
- │ ┌──────────────┐ │      │ ┌───────┐    ╭────────────╮ │
- │ │              │ │      │ │       │    │╰──────────╯│ │
- │ │   Web App    │ ├─────►│ │  API  ├───►│  Database  │ │
- │ │              │ │      │ │       │    │            │ │
- │ └──────────────┘ │      │ └───────┘    ╰────────────╯ │
+ │                  │      │              ╭────────────╮ │
+ │   ┌───────────┐  │      │ ┌───────┐    │╰──────────╯│ │
+ │   │  Web App  │  ├─────►│ │  API  ├───►│  Database  │ │
+ │   └───────────┘  │      │ └───────┘    ╰────────────╯ │
  │                  │      │                             │
  │                  │      └─────────────────────────────┘
  │                  │
  │                  │
- │                  │
- │                  │
- │                  │
- │                  │
  │ ┌──────────────┐ │
- │ │              │ │
  │ │  Mobile App  │ │
- │ │              │ │
  │ └──────────────┘ │
  │                  │
  └──────────────────┘</pre></div></div></div>
@@ -572,9 +537,7 @@ graph TD
  │                 │
  │                 │
  │ ┌─────────────┐ │
- │ │             │ │
  │ │  Collector  │ │
- │ │             │ │
  │ └─────────────┘ │
  │                 │
  └────────┬────────┘
@@ -586,19 +549,15 @@ graph TD
  │ Process         │
  │                 │
  │                 │
- │ ┌─────────────┐ │
- │ │             │ │
- │ │   Parser    │ │
- │ │             │ │
- │ └──────┬──────┘ │
+ │  ┌──────────┐   │
+ │  │  Parser  │   │
+ │  └─────┬────┘   │
  │        │        │
  │        │        │
  │        ▼        │
- │ ┌─────────────┐ │
- │ │             │ │
- │ │  Enricher   │ │
- │ │             │ │
- │ └─────────────┘ │
+ │ ┌────────────┐  │
+ │ │  Enricher  │  │
+ │ └────────────┘  │
  │                 │
  └────────┬────────┘
           │
@@ -612,7 +571,6 @@ graph TD
  │ ╭─────────────╮ │
  │ │╰───────────╯│ │
  │ │  Warehouse  │ │
- │ │             │ │
  │ ╰─────────────╯ │
  │                 │
  └─────────────────┘</pre></div></div></div>
@@ -628,19 +586,16 @@ graph LR
     E --&gt; G{Approve?}
     G --&gt;|Yes| H[Deploy Prod]
     G --&gt;|No| F</pre></div><div class="diagram-output"><pre>
-┌────────┐    ┌─────────┐    ┌────────┐    ┌────◇────┐    ┌──────────────────┐    ┌──────◇─────┐        ┌───────────────┐
-│        │    │         │    │        │    │         │Yes │                  │    │            │  No    │               │
-│  Push  ├───►│  Build  ├───►│  Test  ├───►│  Pass?  ├──┬►│  Deploy Staging  ├───►│  Approve?  ├──┬───┬►│    Notify     │
-│        │    │         │    │        │    │         │  │ │                  │    │            │  │   │ │               │
-└────────┘    └─────────┘    └────────┘    └────◇────┘  │ └──────────────────┘    └──────◇─────┘  │ No│ └───────────────┘
-                                                        │                                         │   │
-                                                        ╰─────────────────────────────────────────┼───╯
-                                                                                                  │
-                                                                                                  │     ┌───────────────┐
-                                                                                                  │ Yes │               │
-                                                                                                  ╰────►│  Deploy Prod  │
-                                                                                                        │               │
-                                                                                                        └───────────────┘</pre></div></div></div>
+                                                                                                            ┌──────────┐
+┌────────┐    ┌─────────┐    ┌────────┐    ┌────◇────┐ Yes ┌──────────────────┐    ┌──────◇─────┐     ╭─No─►│  Notify  │
+│  Push  ├───►│  Build  ├───►│  Test  ├───►│  Pass?  ├──┬─►│  Deploy Staging  ├───►│  Approve?  ├──┬──╯ ╭──►│          │
+└────────┘    └─────────┘    └────────┘    └────◇────┘  │  └──────────────────┘    └──────◇─────┘  │    │   └──────────┘
+                                                        │                                          │    │
+                                                        ╰──────────────────────No──────────────────┼────╯
+                                                                                                   │
+                                                                                                   │      ┌───────────────┐
+                                                                                                   ╰─Yes─►│  Deploy Prod  │
+                                                                                                          └───────────────┘</pre></div></div></div>
 <h3 class="variation-label">System architecture</h3>
 <p class="variation-desc">Multi-tier web application with subgraphs</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=graph%20TD%0A%20%20%20%20subgraph%20Client%0A%20%20%20%20%20%20%20%20A%5BBrowser%5D%0A%20%20%20%20end%0A%20%20%20%20subgraph%20Server%0A%20%20%20%20%20%20%20%20B%5BLoad%20Balancer%5D%0A%20%20%20%20%20%20%20%20C%5BApp%20Server%201%5D%0A%20%20%20%20%20%20%20%20D%5BApp%20Server%202%5D%0A%20%20%20%20end%0A%20%20%20%20subgraph%20Data%0A%20%20%20%20%20%20%20%20E%5B(PostgreSQL)%5D%0A%20%20%20%20%20%20%20%20F%5B(Redis)%5D%0A%20%20%20%20end%0A%20%20%20%20A%20--%3E%20B%0A%20%20%20%20B%20--%3E%20C%0A%20%20%20%20B%20--%3E%20D%0A%20%20%20%20C%20--%3E%20E%0A%20%20%20%20D%20--%3E%20E%0A%20%20%20%20C%20--%3E%20F%0A%20%20%20%20D%20--%3E%20F">Try it &rarr;</a></div><pre>
@@ -669,36 +624,30 @@ graph TD
  │ Client              │
  │                     │
  │                     │
- │ ┌─────────────────┐ │
- │ │                 │ │
- │ │     Browser     │ │
- │ │                 │ │
- │ └────────┬────────┘ │
+ │    ┌───────────┐    │
+ │    │  Browser  │    │
+ │    └─────┬─────┘    │
  │          │          │
  └──────────┼──────────┘
             │
             │
             │
             │
- ┌──────────┼─────────────────────────────────────┐
- │ Server   │                                     │
- │          │                                     │
- │          ▼                                     │
- │ ┌─────────────────┐                            │
- │ │                 │                            │
- │ │  Load Balancer  │                            │
- │ │                 │                            │
- │ └────────┬────────┘                            │
- │          │                                     │
- │          ├──────────────────────────╮          │
- │          ▼                          ▼          │
- │ ┌─────────────────┐        ┌─────────────────┐ │
- │ │                 │        │                 │ │
- │ │  App Server 1   │        │  App Server 2   │ │
- │ │                 │        │                 │ │
- │ └───────┬┬────────┘        └────────┬┬───────┘ │
- │         ││                          ││         │
- └─────────┼┼──────────────────────────┼┼─────────┘
+ ┌──────────┼────────────────────────────────────┐
+ │ Server   │                                    │
+ │          │                                    │
+ │          ▼                                    │
+ │ ┌─────────────────┐                           │
+ │ │  Load Balancer  │                           │
+ │ └────────┬────────┘                           │
+ │          │                                    │
+ │          ├──────────────────────────╮         │
+ │          ▼                          ▼         │
+ │ ┌────────────────┐         ┌────────────────┐ │
+ │ │  App Server 1  │         │  App Server 2  │ │
+ │ └───────┬┬───────┘         └────────┬┬──────┘ │
+ │         ││                          ││        │
+ └─────────┼┼──────────────────────────┼┼────────┘
            ││                          ││
            │╰─────────────────╮        ││
            │                  │        ││
@@ -712,17 +661,16 @@ graph TD
            │         │        │         │
            │         │        │         │
            │ ╭───────╯        ╰───────╮ │
- ┌─────────┼─┼────────────────────────┼─┼─────────┐
- │ Data    │ │                        │ │         │
- │         │ │                        │ │         │
- │         ▼ ▼                        ▼ ▼         │
- │ ╭─────────────────╮        ╭─────────────────╮ │
- │ │╰───────────────╯│        │╰───────────────╯│ │
- │ │   PostgreSQL    │        │      Redis      │ │
- │ │                 │        │                 │ │
- │ ╰─────────────────╯        ╰─────────────────╯ │
- │                                                │
- └────────────────────────────────────────────────┘</pre></div></div></div>
+ ┌─────────┼─┼────────────────────────┼─┼────────┐
+ │ Data    │ │                        │ │        │
+ │         │ │                        │ │        │
+ │         ▼ ▼                        ▼ ▼        │
+ │  ╭──────────────╮              ╭─────────╮    │
+ │  │╰────────────╯│              │╰───────╯│    │
+ │  │  PostgreSQL  │              │  Redis  │    │
+ │  ╰──────────────╯              ╰─────────╯    │
+ │                                               │
+ └───────────────────────────────────────────────┘</pre></div></div></div>
 </section>
 <section class="diagram-section" id="sequence">
 <h2>Sequence</h2>
@@ -1092,48 +1040,38 @@ stateDiagram-v2
     Processing --&gt; Error : failure
     Error --&gt; Idle : retry
     Done --&gt; [*]</pre></div><div class="diagram-output"><pre>
-╭───────◯──────╮
-│              │
-│      ●       │
-│              │
-╰───────◯──────╯
+    ╭───◯───╮
+    │   ●   │
+    ╰───◯───╯
         │
         │
         ▼
-╭──────────────╮
-│              │          retry
-│     Idle     │◄─────────────────────────╮
-│              │                          │
-╰───────┬──────╯                          │
-        │                                 │
-  submit│                                 │
-        ▼                                 │
-╭──────────────╮                          │
-│              │                          │
-│  Processing  │                          │
-│              │                          │
-╰───────┬──────╯                          │
-        │                                 │
-        │                                 │
-        ├───────────────────────╮         │
-        │                       │         │
-        │                       │failure  │
- success│                       │         │
-        │                       │         │
-        ▼                       ▼         │
-╭──────────────╮        ╭──────────────╮  │
-│              │        │              │  │
-│     Done     │        │    Error     ├──╯
-│              │        │              │
-╰───────┬──────╯        ╰──────────────╯
+   ╭────────╮
+   │  Idle  │◄───────retry────────╮
+   ╰────┬───╯                     │
+        │                         │
+     submit                       │
+        ▼                         │
+╭──────────────╮                  │
+│  Processing  │                  │
+╰───────┬──────╯                  │
+        │                         │
+        │                         │
+        ├─────────────────╮       │
+     success              │       │
+        │                 │       │
+        │              failure    │
+        │                 │       │
+        ▼                 ▼       │
+   ╭────────╮        ╭─────────╮  │
+   │  Done  │        │  Error  ├──╯
+   ╰────┬───╯        ╰─────────╯
         │
         │
         ▼
-╭───────◯──────╮
-│              │
-│      ◉       │
-│              │
-╰───────◯──────╯</pre></div></div></div>
+    ╭───◯───╮
+    │   ◉   │
+    ╰───◯───╯</pre></div></div></div>
 <h3 class="variation-label">HTTP connection lifecycle</h3>
 <p class="variation-desc">Connection states from open to close</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=stateDiagram-v2%0A%20%20%20%20%5B*%5D%20--%3E%20Closed%0A%20%20%20%20Closed%20--%3E%20Connecting%20%3A%20connect()%0A%20%20%20%20Connecting%20--%3E%20Open%20%3A%20connected%0A%20%20%20%20Connecting%20--%3E%20Closed%20%3A%20timeout%0A%20%20%20%20Open%20--%3E%20Closing%20%3A%20close()%0A%20%20%20%20Open%20--%3E%20Open%20%3A%20send%2Freceive%0A%20%20%20%20Closing%20--%3E%20Closed%20%3A%20done%0A%20%20%20%20Closed%20--%3E%20%5B*%5D">Try it &rarr;</a></div><pre>
@@ -1146,47 +1084,40 @@ stateDiagram-v2
     Open --&gt; Open : send/receive
     Closing --&gt; Closed : done
     Closed --&gt; [*]</pre></div><div class="diagram-output"><pre>
-╭───────◯──────╮
-│              │
-│      ●       │
-│              │
-╰───────◯──────╯
+    ╭───◯───╮
+    │   ●   │
+    ╰───◯───╯
         │
         │
         ▼
-╭──────────────╮           done
-│              │◄───────────────────────────╮
-│    Closed    │                            │
-│              │◄────╮                      │
-╰───────┬──────╯     │                      │
-        │connect()   │                      │
-        ├────────────┼────────────╮         │
-        ▼            │timeout     ▼         │
-╭──────────────╮     │    ╭───────◯──────╮  │
-│              │     │    │              │  │
-│  Connecting  ├─────╯    │      ◉       │  │
-│              │          │              │  │
-╰─────┬────────╯          ╰───────◯──────╯  │
-      │                                     │
-      │connected                            │
-      │ ╭────────────╮                      │
-      │ │            │                      │
-      ▼ │            │send/receive          │
-╭───────┴──────╮     │                      │
-│              │     │                      │
-│     Open     │◄────╯                      │
-│              │                            │
-╰───────┬──────╯                            │
-        │                                   │
-        │                                   │
-        │                                   │
- close()│                                   │
-        ▼                                   │
-╭──────────────╮                            │
-│              │                            │
-│   Closing    ├────────────────────────────╯
-│              │
-╰──────────────╯</pre></div></div></div>
+  ╭──────────╮
+  │          │◄──────────done────────────╮
+  │  Closed  │                           │
+  │          │◄timeout──╮                │
+  ╰─────┬────╯          │                │
+        │connect()      │                │
+        ├───────────────┼──────────╮     │
+        ▼               │          ▼     │
+╭──────────────╮        │       ╭──◯──╮  │
+│  Connecting  ├────────╯       │  ◉  │  │
+╰───────┬──────╯                ╰──◯──╯  │
+        │                                │
+        │                                │
+    connected                            │
+        │                                │
+        ▼                                │
+   ╭────────╮                            │
+   │  Open  ├─send/receive─╮             │
+   │        │◄─────────────╯             │
+   ╰────┬───╯                            │
+        │                                │
+        │                                │
+     close()                             │
+        │                                │
+        ▼                                │
+  ╭───────────╮                          │
+  │  Closing  ├──────────────────────────╯
+  ╰───────────╯</pre></div></div></div>
 <h3 class="variation-label">Composite state</h3>
 <p class="variation-desc">Nested states inside a parent state with outer transitions</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=stateDiagram-v2%0A%20%20%20%20%5B*%5D%20--%3E%20Off%0A%20%20%20%20Off%20--%3E%20On%20%3A%20power%0A%20%20%20%20state%20On%20%7B%0A%20%20%20%20%20%20%20%20%5B*%5D%20--%3E%20Idle%0A%20%20%20%20%20%20%20%20Idle%20--%3E%20Playing%20%3A%20play%0A%20%20%20%20%20%20%20%20Playing%20--%3E%20Paused%20%3A%20pause%0A%20%20%20%20%20%20%20%20Paused%20--%3E%20Playing%20%3A%20play%0A%20%20%20%20%7D%0A%20%20%20%20On%20--%3E%20Off%20%3A%20power">Try it &rarr;</a></div><pre>
@@ -1200,55 +1131,43 @@ stateDiagram-v2
         Paused --&gt; Playing : play
     }
     On --&gt; Off : power</pre></div><div class="diagram-output"><pre>
-   ╭─────◯─────╮
-   │           │
-   │     ●     │
-   │           │
-   ╰─────◯─────╯
+     ╭───◯───╮
+     │   ●   │
+     ╰───◯───╯
          │
          │
          ▼
-   ╭───────────╮
-   │           │
-   │    Off    │◄──╮
-   │           │   │
-   ╰─────┬─────╯   │power
-    power▼         │
- ┌─────────────────┴─┐
- │ On                │
- │                   │
- │                   │
- │ ╭─────◯─────╮     │
- │ │           │     │
- │ │     ●     │     │
- │ │           │     │
- │ ╰─────◯─────╯     │
- │       │           │
- │       │           │
- │       ▼           │
- │ ╭───────────╮     │
- │ │           │     │
- │ │   Idle    │     │
- │ │           │     │
- │ ╰─────┬─────╯     │
- │       │           │
- │   play│           │
- │       ▼           │
- │ ╭───────────╮     │
- │ │           │     │
- │ │  Playing  │◄──╮ │
- │ │           │   │ │
- │ ╰─────┬─────╯   │ │
- │       │     play│ │
- │  pause│         │ │
- │       ▼         │ │
- │ ╭───────────╮   │ │
- │ │           │   │ │
- │ │  Paused   ├───╯ │
- │ │           │     │
- │ ╰───────────╯     │
- │                   │
- └───────────────────┘</pre></div></div></div>
+     ╭───────╮
+     │  Off  │◄───╮
+     ╰───┬───╯    │power
+    power▼        │
+ ┌────────────────┴─┐
+ │ On               │
+ │                  │
+ │                  │
+ │   ╭───◯───╮      │
+ │   │   ●   │      │
+ │   ╰───◯───╯      │
+ │       │          │
+ │       │          │
+ │       ▼          │
+ │  ╭────────╮      │
+ │  │  Idle  │      │
+ │  ╰────┬───╯      │
+ │       │          │
+ │     play         │
+ │       ▼          │
+ │ ╭───────────╮    │
+ │ │  Playing  │◄─╮ │
+ │ ╰─────┬─────╯  │ │
+ │       │    play│ │
+ │     pause      │ │
+ │       ▼        │ │
+ │ ╭──────────╮   │ │
+ │ │  Paused  ├───╯ │
+ │ ╰──────────╯     │
+ │                  │
+ └──────────────────┘</pre></div></div></div>
 <h3 class="variation-label">Choice, fork and join</h3>
 <p class="variation-desc">Pseudo-states for branching and parallel paths</p>
 <div class="diagram-card"><div class="diagram-card-inner"><div class="diagram-source"><div class="diagram-source-header"><div class="diagram-source-label">Mermaid</div><a class="try-link" href="/?src=stateDiagram-v2%0A%20%20%20%20state%20check%20%3C%3Cchoice%3E%3E%0A%20%20%20%20state%20fork_state%20%3C%3Cfork%3E%3E%0A%20%20%20%20state%20join_state%20%3C%3Cjoin%3E%3E%0A%20%20%20%20%5B*%5D%20--%3E%20Validate%0A%20%20%20%20Validate%20--%3E%20check%0A%20%20%20%20check%20--%3E%20Rejected%20%3A%20invalid%0A%20%20%20%20check%20--%3E%20fork_state%20%3A%20valid%0A%20%20%20%20fork_state%20--%3E%20Index%0A%20%20%20%20fork_state%20--%3E%20Notify%0A%20%20%20%20Index%20--%3E%20join_state%0A%20%20%20%20Notify%20--%3E%20join_state%0A%20%20%20%20join_state%20--%3E%20%5B*%5D%0A%20%20%20%20Rejected%20--%3E%20%5B*%5D">Try it &rarr;</a></div><pre>
@@ -1266,64 +1185,50 @@ stateDiagram-v2
     Notify --&gt; join_state
     join_state --&gt; [*]
     Rejected --&gt; [*]</pre></div><div class="diagram-output"><pre>
-                      ╭───────◯──────╮
-                      │              │
-                      │      ●       │
-                      │              │
-                      ╰───────◯──────╯
-                              │
-                              │
-                              ▼
-                      ╭──────────────╮
-                      │              │
-                      │   Validate   │
-                      │              │
-                      ╰───────┬──────╯
-                              │
-                              │
-                              ▼
-                      ┌───────◇──────┐
-                      │              │
-                      │    check     │
-                      │              │
-                      └───────◇──────┘
-                              │
-                              │
-   valid╭─────────────────────┴───────────────────────╮
-        │                                             │invalid
-        ▼                                             ▼
-━━━━━━━━━━━━━━━━                              ╭──────────────╮
-━━━━━━━━━━━━━━━━                              │              │
-━━━━━━━━━━━━━━━━                              │   Rejected   │
-━━━━━━━━━━━━━━━━                              │              │
-━━━━━━━━┬━━━━━━━                              ╰───────┬──────╯
-        │                                             │
-        │                                             │
-        │                                             │
-        │                                             │
-        ├─────────────────────╮                       │
-        ▼                     ▼                       ▼
-╭──────────────╮      ╭──────────────╮        ╭───────◯──────╮
-│              │      │              │        │              │
-│    Index     │      │    Notify    │        │      ◉       │
-│              │      │              │        │              │
-╰───────┬──────╯      ╰───────┬──────╯        ╰───────◯──────╯
-        │                     │
-        ├─────────────────────╯
+                        ╭───◯───╮
+                        │   ●   │
+                        ╰───◯───╯
+                            │
+                            │
+                            ▼
+                     ╭────────────╮
+                     │  Validate  │
+                     ╰──────┬─────╯
+                            │
+                            │
+                            ▼
+                       ┌────◇────┐
+                       │  check  │
+                       └────◇────┘
+                            │
+                            │
+        ╭───────valid───────┴─────invalid──────╮
+        │                                      │
+        ▼                                      ▼
+━━━━━━━━━━━━━━━━                        ╭────────────╮
+━━━━━━━━━━━━━━━━                        │  Rejected  │
+━━━━━━━━┬━━━━━━━                        ╰──────┬─────╯
+        │                                      │
+        │                                      │
+        │                                      │
+        │                                      │
+        ├───────────────────╮                  │
+        ▼                   ▼                  ▼
+   ╭─────────╮        ╭──────────╮         ╭───◯───╮
+   │  Index  │        │  Notify  │         │   ◉   │
+   ╰────┬────╯        ╰─────┬────╯         ╰───◯───╯
+        │                   │
+        ├───────────────────╯
         ▼
-━━━━━━━━━━━━━━━━
-━━━━━━━━━━━━━━━━
 ━━━━━━━━━━━━━━━━
 ━━━━━━━━━━━━━━━━
 ━━━━━━━━┬━━━━━━━
         │
         │
         ▼
-╭───────◯──────╮
-│              │
-│      ◉       │
-│              │
-╰───────◯──────╯</pre></div></div></div>
+    ╭───◯───╮
+    │   ◉   │
+    ╰───◯───╯</pre></div></div></div>
 </section>
 <section class="diagram-section" id="gantt">
 <h2>Gantt</h2>
@@ -1686,9 +1591,7 @@ architecture-beta
  │                                                              │
  │                                                              │
  │ ┌────────────────┐    ┌────────────────┐    ┌──────────────┐ │
- │ │                │    │                │    │              │ │
  │ │  🖥 Web Server  ├───►│  🖥 API Server  ├───►│  🗄 Database  │ │
- │ │                │    │                │    │              │ │
  │ └────────────────┘    └────────────────┘    └──────────────┘ │
  │                                                              │
  └──────────────────────────────────────────────────────────────┘</pre></div></div></div>
@@ -1714,18 +1617,14 @@ architecture-beta
                                      │ │ Backend          │ │
                                      │ │                  │ │
                                      │ │                  │ │
-┌─────────────┐    ┌──────────┐      │ │ ┌──────────────┐ │ │
-│             │    │          │      │ │ │              │ │ │
-│  🌐 Client  ├───►│  🌐 CDN  ├──────┼─┼►│    🖥 API     │ │ │
-│             │    │          │      │ │ │              │ │ │
-└─────────────┘    └──────────┘      │ │ └───────┬──────┘ │ │
+┌─────────────┐    ┌──────────┐      │ │    ┌─────────┐   │ │
+│  🌐 Client  ├───►│  🌐 CDN  ├──────┼─┼───►│  🖥 API  │   │ │
+└─────────────┘    └──────────┘      │ │    └────┬────┘   │ │
                                      │ │         │        │ │
                                      │ │         │        │ │
                                      │ │         ▼        │ │
                                      │ │ ┌──────────────┐ │ │
-                                     │ │ │              │ │ │
                                      │ │ │  🗄 Database  │ │ │
-                                     │ │ │              │ │ │
                                      │ │ └──────────────┘ │ │
                                      │ │                  │ │
                                      │ └──────────────────┘ │
